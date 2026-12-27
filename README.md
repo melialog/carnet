@@ -1,46 +1,66 @@
-# Welcome to your Expo app 👋
+# Carnet
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Carnet is a mobile app that helps shopkeepers keep track of who owes them money. It replaces the paper notebook used for customer credit, and is designed to work without an internet connection.
 
-## Get started
+> **Status:** early development. The project is set up, but the features listed under [Roadmap](#roadmap) are not built yet.
 
-1. Install dependencies
+## Tech stack
 
-   ```bash
-   npm install
-   ```
+- **[Expo](https://expo.dev) (SDK 58) and React Native**: one codebase for Android and iOS
+- **[Expo Router](https://docs.expo.dev/router/introduction/)**: file-based navigation, where each file in `src/app` is a screen
+- **TypeScript** in strict mode
 
-2. Start the app
+## Getting started
 
-   ```bash
-   npx expo start
-   ```
+### Prerequisites
 
-In the output, you'll find options to open the app in a
+- Node.js 22.13 or later in the 22.x line, 24.3 or later in the 24.x line, or 26 and above
+- [Expo Go](https://expo.dev/go) on your phone, in a version that supports SDK 58
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Run the app
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+```bash
+git clone https://github.com/melialog/carnet.git
+cd carnet
+npm install
+npx expo start
+```
 
-### Other setup steps
+Scan the QR code with the Camera app on iOS, or from Expo Go on Android. Your phone and computer must be on the same network.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### Check types
 
-## Learn more
+```bash
+npx tsc --noEmit
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Project structure
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```text
+src/app/    Screens and navigation (Expo Router)
+assets/     App icons and splash screen
+app.json    Expo configuration
+```
 
-## Join the community
+## Roadmap
 
-Join our community of developers creating universal apps.
+Version 1 has three screens: the customer list, adding a customer, and customer details.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- [ ] List customers with their current balance
+- [ ] Search for a customer
+- [ ] Add a customer
+- [ ] View a customer's debts and payments
+- [ ] Record a debt or a payment
+- [ ] Reject a payment larger than the balance, and explain why
+- [ ] Keep data on the device after the app is closed
+
+## Contributing
+
+Code, comments, documentation and commit messages are written in English. Text displayed in the app is written in French, for the shopkeepers who use it.
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), with the description in the imperative mood ("add", not "added" or "adds"):
+
+```text
+feat(customers): add a customer
+fix(balance): reject payments above the balance
+```
